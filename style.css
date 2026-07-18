@@ -1,0 +1,450 @@
+:root {
+  /* Cyber-Frost Dark Mode (Default) */
+  --bg-gradient-start: #000000;
+  --bg-gradient-end: #09090b;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  
+  --glass-bg: rgba(9, 9, 11, 0.6);
+  --glass-border: rgba(6, 182, 212, 0.2);
+  --glass-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+  
+  --hover-color: rgba(6, 182, 212, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.03);
+  --table-header-bg: rgba(0, 0, 0, 0.85);
+
+  --accent-color: #06b6d4;
+  --accent-hover: #22d3ee;
+  
+  --accent-secondary: #a855f7;
+
+  --status-off: rgba(239, 68, 68, 0.15);
+  --status-off-text: #fca5a5;
+  --status-pto: rgba(234, 179, 8, 0.15);
+  --status-pto-text: #fde047;
+  --status-rdo: rgba(168, 85, 247, 0.15);
+  --status-rdo-text: #d8b4fe;
+  --status-work: rgba(34, 197, 94, 0.15);
+  --status-work-text: #86efac;
+}
+
+body.light-theme {
+  /* Apple Frosted Light Mode */
+  --bg-gradient-start: #ffffff;
+  --bg-gradient-end: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  
+  --hover-color: rgba(0, 0, 0, 0.04);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --table-header-bg: rgba(255, 255, 255, 0.85);
+
+  --accent-color: #0ea5e9;
+  --accent-hover: #0284c7;
+  
+  --accent-secondary: #8b5cf6;
+
+  --status-off: rgba(220, 38, 38, 0.1);
+  --status-off-text: #b91c1c;
+  --status-pto: rgba(217, 119, 6, 0.1);
+  --status-pto-text: #b45309;
+  --status-rdo: rgba(147, 51, 234, 0.1);
+  --status-rdo-text: #7e22ce;
+  --status-work: rgba(22, 163, 74, 0.1);
+  --status-work-text: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.glass-input option {
+  background: var(--table-header-bg);
+  color: var(--text-primary);
+}
+
+.glass-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.3);
+}
+
+.hidden {
+  display: none !important;
+}
+
+#dashboard-container {
+  overflow-x: auto;
+  padding: 1px; /* Prevents box-shadow clipping */
+}
+
+.glass-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.glass-table th, .glass-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--glass-border);
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.glass-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  position: sticky;
+  top: 0;
+  background: var(--table-header-bg);
+  backdrop-filter: blur(16px);
+  z-index: 10;
+  cursor: pointer; /* For holiday marking */
+}
+
+.glass-table th:hover {
+  color: var(--text-primary);
+}
+
+.glass-table th:first-child,
+.glass-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--table-header-bg);
+  backdrop-filter: blur(16px);
+  z-index: 20;
+  text-align: left;
+  font-weight: 600;
+}
+
+.glass-table th:first-child {
+  z-index: 30;
+}
+
+.glass-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.glass-table tbody tr:hover {
+  background-color: var(--hover-color);
+}
+
+.status-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.status-off {
+  background-color: var(--status-off);
+  color: var(--status-off-text);
+}
+
+.status-pto {
+  background-color: var(--status-pto);
+  color: var(--status-pto-text);
+}
+
+.status-rdo {
+  background-color: var(--status-rdo);
+  color: var(--status-rdo-text);
+}
+
+.status-work {
+  background-color: var(--status-work);
+  color: var(--status-work-text);
+}
+
+.glass-btn {
+  background: var(--hover-color);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.glass-btn:hover {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.btn-green {
+  background: var(--status-work);
+  color: var(--status-work-text);
+  border-color: var(--status-work);
+}
+
+.btn-blue {
+  background: var(--hover-color);
+  color: var(--accent-color);
+  border-color: var(--glass-border);
+}
+
+.btn-red {
+  background: var(--status-off);
+  color: var(--status-off-text);
+  border-color: var(--status-off);
+}
+
+/* Staggered Row Animation */
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.glass-table tbody tr {
+  animation: rowFadeIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* Add delays for first 10 rows for visual effect */
+.glass-table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+.glass-table tbody tr:nth-child(2) { animation-delay: 0.1s; }
+.glass-table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+.glass-table tbody tr:nth-child(4) { animation-delay: 0.2s; }
+.glass-table tbody tr:nth-child(5) { animation-delay: 0.25s; }
+.glass-table tbody tr:nth-child(6) { animation-delay: 0.3s; }
+.glass-table tbody tr:nth-child(7) { animation-delay: 0.35s; }
+.glass-table tbody tr:nth-child(8) { animation-delay: 0.4s; }
+.glass-table tbody tr:nth-child(9) { animation-delay: 0.45s; }
+.glass-table tbody tr:nth-child(10) { animation-delay: 0.5s; }
+.glass-table tbody tr:nth-child(n+11) { animation-delay: 0.55s; }
+
+/* Progress Bars */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--glass-border);
+  border-radius: 4px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%; /* Set by JS */
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 4px;
+}
+
+.bg-working { background-color: var(--accent-color); }
+.bg-pto { background-color: #eab308; }
+.bg-rdo { background-color: #a855f7; }
+.bg-off { background-color: #ef4444; }
+
+/* Cross Highlighting */
+.col-hover {
+  background-color: var(--hover-color) !important;
+}
+
+/* Button pulse animations */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+}
+
+#gen-month-btn {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.hidden {
+  display: none !important;
+}
+
+.modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  background: var(--table-header-bg);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2rem;
+  animation: rowFadeIn 0.3s ease-out;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  border: none;
+  background: var(--glass-border);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.close-btn:hover {
+  background: rgba(239, 68, 68, 0.8);
+  color: white;
+}
+
+.modal-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.modal-stats .stat-box { flex: 1 1 45%; }
+
+/* Print Styles */
+@media print {
+  body { background: white !important; color: black !important; }
+  .glass-panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  header, .controls, #stats-panel, #loading, .modal-overlay, #upload-btn, #clear-btn, #export-btn {
+    display: none !important;
+  }
+  h1 { -webkit-text-fill-color: black; }
+  .glass-table th { background: #eee !important; color: black !important; }
+  .status-badge { color: black !important; background: transparent !important; font-weight: normal; box-shadow: none; }
+  .status-off { color: red !important; }
+  .status-pto { color: orange !important; }
+  .status-rdo { color: purple !important; }
+  .status-work { color: green !important; }
+}
+
+/* Edit Input */
+.edit-input {
+  width: 100%;
+  height: 100%;
+  padding: 0.25rem;
+  box-sizing: border-box;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+/* Weekend Column Highlighting */
+.is-weekend {
+  background-color: var(--hover-color) !important;
+}
+
+/* Holiday Column Highlighting */
+.is-holiday {
+  background-color: rgba(234, 179, 8, 0.1) !important;
+  color: #eab308 !important;
+}
+
+/* Context Menu */
+.context-menu {
+  position: absolute;
+  background: var(--table-header-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px);
+  z-index: 9999;
+  min-width: 150px;
+  overflow: hidden;
+  animation: rowFadeIn 0.15s ease-out;
+}
+
+.context-item {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.2s ease;
+}
+
+.context-item:hover {
+  background: var(--hover-color);
+  color: var(--accent-color);
+}

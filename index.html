@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Schedule Dashboard Pro</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="apple-touch-icon" href="/icon-192.jpg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="stylesheet" href="/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header class="glass-panel">
+        <h1>Schedule Dashboard</h1>
+        <div class="controls">
+          <button id="theme-toggle" class="glass-btn">Toggle Light Mode</button>
+          <button id="add-emp-btn" class="glass-btn btn-green">+ Add Employee</button>
+          <button id="gen-month-btn" class="glass-btn btn-blue">+ Gen Month</button>
+          <button id="export-btn" class="glass-btn">Export CSV</button>
+          <button id="clear-btn" class="glass-btn btn-red">Clear</button>
+          <button id="upload-btn" class="glass-btn">Upload CSVs</button>
+          <input type="file" id="file-upload" accept=".csv" multiple class="hidden">
+          <select id="month-select" class="glass-input">
+            <option value="all">All Months</option>
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+          </select>
+          <select id="status-filter" class="glass-input">
+            <option value="all">All Statuses</option>
+            <option value="pto">PTO Only</option>
+            <option value="off">OFF Only</option>
+            <option value="working">Working Only</option>
+          </select>
+          <input type="text" id="employee-search" class="glass-input" placeholder="Search employee...">
+        </div>
+      </header>
+      
+      <div id="stats-panel" class="glass-panel hidden" style="display: flex; gap: 2rem;">
+        <div class="chart-container" style="width: 150px; height: 150px; flex-shrink: 0;">
+          <canvas id="statsChart"></canvas>
+        </div>
+        <div style="flex-grow: 1; display: flex; gap: 1rem;">
+          <div class="stat-box">
+            <h3>Working Shifts</h3>
+            <p id="stat-working">0</p>
+            <div class="progress-track"><div id="prog-working" class="progress-fill bg-working"></div></div>
+          </div>
+          <div class="stat-box">
+            <h3>PTO Taken</h3>
+            <p id="stat-pto">0</p>
+            <div class="progress-track"><div id="prog-pto" class="progress-fill bg-pto"></div></div>
+          </div>
+          <div class="stat-box">
+            <h3>RDO Taken</h3>
+            <p id="stat-rdo">0</p>
+            <div class="progress-track"><div id="prog-rdo" class="progress-fill bg-rdo"></div></div>
+          </div>
+          <div class="stat-box">
+            <h3>Days Off</h3>
+            <p id="stat-off">0</p>
+            <div class="progress-track"><div id="prog-off" class="progress-fill bg-off"></div></div>
+          </div>
+        </div>
+      </div>
+      
+      <main>
+        <div id="loading" class="glass-panel">Loading schedule data...</div>
+        <div id="dashboard-container" class="hidden">
+          <table id="schedule-table" class="glass-table">
+            <thead>
+              <tr id="table-head-row">
+                <!-- Headers dynamically populated -->
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Data dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+    
+    <!-- Modals -->
+    <div id="employee-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel">
+        <button id="close-modal" class="glass-btn close-btn">&times;</button>
+        <h2 id="modal-emp-name">Employee Name</h2>
+        <div class="modal-stats">
+          <div class="stat-box"><h3>Working</h3><p id="modal-working">0</p></div>
+          <div class="stat-box"><h3>PTO</h3><p id="modal-pto">0</p></div>
+          <div class="stat-box"><h3>RDO</h3><p id="modal-rdo">0</p></div>
+          <div class="stat-box"><h3>Off</h3><p id="modal-off">0</p></div>
+        </div>
+        <div style="margin-top: 1.5rem; text-align: center; display: flex; gap: 1rem;">
+          <button id="bulk-fill-on-btn" class="glass-btn btn-green" style="flex: 1;">Fill Month as ON</button>
+          <button id="remove-emp-btn" class="glass-btn btn-red" style="flex: 1;">Remove Employee</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="add-emp-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel">
+        <button id="close-add-emp" class="glass-btn close-btn">&times;</button>
+        <h2>Add New Employee</h2>
+        <input type="text" id="new-emp-name" class="glass-input" placeholder="Employee Name" style="width: 100%; margin-top: 1rem;">
+        <button id="save-new-emp" class="glass-btn btn-green" style="width: 100%; margin-top: 1rem;">Save Employee</button>
+      </div>
+    </div>
+    
+    <div id="gen-month-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel">
+        <button id="close-gen-month" class="glass-btn close-btn">&times;</button>
+        <h2>Generate Schedule Month</h2>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <select id="gen-month-select" class="glass-input" style="flex: 1;">
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+          </select>
+          <input type="number" id="gen-year-input" class="glass-input" value="2026" style="flex: 1;">
+        </div>
+        <button id="save-gen-month" class="glass-btn btn-blue" style="width: 100%; margin-top: 1rem;">Generate Dates</button>
+      </div>
+    </div>
+    
+    <div id="context-menu" class="context-menu hidden">
+      <div class="context-item" data-action="ON">Set ON (Clear)</div>
+      <div class="context-item" data-action="OFF">Set OFF</div>
+      <div class="context-item" data-action="PTO">Set PTO</div>
+      <div class="context-item" data-action="RDO">Set RDO</div>
+    </div>
+    
+    <!-- PapaParse and Chart.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="/main.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(registration => {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          }, err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
